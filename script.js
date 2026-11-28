@@ -5,3 +5,11 @@ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{i
 document.querySelectorAll('.reveal').forEach(element=>revealObserver.observe(element));
 const sections=document.querySelectorAll('main section[id]');const navLinks=document.querySelectorAll('.nav nav a');
 const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===`#${entry.target.id}`));}),{rootMargin:'-35% 0px -55%'});sections.forEach(section=>sectionObserver.observe(section));
+
+const themeToggle=document.querySelector('.theme-toggle');
+const themeKey='tatawe-theme';
+const savedTheme=localStorage.getItem(themeKey);
+if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
+const updateThemeButton=()=>{const dark=document.documentElement.dataset.theme==='dark';themeToggle?.setAttribute('aria-pressed',String(dark));if(themeToggle){themeToggle.querySelector('.theme-icon').textContent=dark?'☀':'☾';themeToggle.querySelector('.theme-label').textContent=dark?'نهاري':'ليلي';themeToggle.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الداكن');}};
+themeToggle?.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'light':'dark';localStorage.setItem(themeKey,dark?'light':'dark');updateThemeButton();});
+updateThemeButton();
